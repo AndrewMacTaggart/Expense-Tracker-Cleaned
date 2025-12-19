@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Flow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Expense Flow</h1>
+        </header>
+
+        <!-- Main Stats Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-label">Monthly Budget</div>
+                <div class="stat-value" id="monthlyBudget">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Spent</div>
+                <div class="stat-value" id="totalSpent">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Remaining</div>
+                <div class="stat-value" id="remainingBudget">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Expenses</div>
+                <div class="stat-value" id="expenseCount">0</div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Budget Settings -->
+                <section class="card budget-section">
+                    <h2>Budget Settings</h2>
+                    <div class="budget-input-group">
+                        <label for="budgetInput">Monthly Budget ($)</label>
+                        <div class="input-with-button">
+                            <input type="number" id="budgetInput" placeholder="Enter monthly budget" min="0" step="0.01">
+                            <button id="saveBudgetBtn" class="btn btn-primary">Save</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Expense Form -->
+                <section class="card expense-form-section">
+                    <h2>Add Expense</h2>
+                    <form id="expenseForm">
+                        <div class="form-group">
+                            <label for="expenseName">Name</label>
+                            <input type="text" id="expenseName" placeholder="e.g., Groceries" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expensePrice">Price ($)</label>
+                            <input type="number" id="expensePrice" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseCategory">Category</label>
+                            <select id="expenseCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="Food">Food</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseDescription">Description</label>
+                            <textarea id="expenseDescription" placeholder="Optional description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Add Expense</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Pie Chart -->
+                <section class="card chart-section">
+                    <h2>Category Breakdown</h2>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Recent Expenses -->
+                <section class="card expenses-list-section">
+                    <h2>Recent Expenses</h2>
+                    <div id="expensesList" class="expenses-list">
+                        <p class="empty-message">No expenses yet. Add your first expense above!</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
